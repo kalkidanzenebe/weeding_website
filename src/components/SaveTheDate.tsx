@@ -111,10 +111,7 @@ export function SaveTheDate({ lang, copy }: SaveTheDateProps) {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-xs uppercase tracking-[0.28em] text-[#9A7539] font-medium">
-            {copy.saveTheDate.eyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-semibold text-[#722F3E]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#722F3E]">
             {copy.saveTheDate.title}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#3D2928]/80">

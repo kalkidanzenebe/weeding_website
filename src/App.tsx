@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { CONTENT } from './data/content';
 import type { Language } from './data/content';
 import { Navbar } from './components/Navbar';
@@ -11,14 +11,20 @@ import { Gallery } from './components/Gallery';
 import { Location } from './components/Location';
 import { Rsvp } from './components/Rsvp';
 import { Footer } from './components/Footer';
+import { EnvelopeIntro } from './components/EnvelopeIntro';
 
 export function App() {
+  const [introOpen, setIntroOpen] = useState(true);
   const [lang, setLang] = useState<Language>(() => {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang');
-    if (urlLang === 'am' || urlLang === 'en') return urlLang;
-    const saved = localStorage.getItem('he_lang');
-    return saved === 'am' ? 'am' : 'en';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      if (urlLang === 'am' || urlLang === 'en') return urlLang;
+      const saved = localStorage.getItem('he_lang');
+      return saved === 'am' ? 'am' : 'en';
+    } catch {
+      return 'en';
+    }
   });
 
   const guestName = useMemo(() => {
@@ -29,25 +35,45 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem('he_lang', lang);
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', lang);
-    window.history.replaceState({}, '', url.toString());
+    try {
+      localStorage.setItem('he_lang', lang);
+    } catch {
+      // Ignore storage errors in restricted in-app browsers
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history API errors in restricted webviews
+    }
   }, [lang]);
 
   const copy = CONTENT[lang];
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-hidden bg-[#F7F0E5] text-[#3D2928]">
+      <div
+        translate="no"
+        className="notranslate min-h-screen overflow-x-hidden bg-[#F7F0E5] text-[#3D2928]"
+      >
+        {introOpen && (
+          <EnvelopeIntro lang={lang} onComplete={() => setIntroOpen(false)} />
+        )}
+
         {/* 1. Minimal Top Bar */}
         <Navbar lang={lang} setLang={setLang} />
 
-        <main>
+        <motion.main
+          key={lang}
+          initial={{ opacity: 0.45 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+        >
           {/* 2. Hero – Wedding Invitation */}
-          <Hero copy={copy} guestName={guestName} />
+          <Hero copy={copy} guestName={guestName} revealed={!introOpen} />
 
-          {/* 3. Save the Date – January 2027 Calendar (Mon–Sun) */}
+          {/* 3. Save the Date – January 2027 / ጥር 2019 Calendar */}
           <SaveTheDate lang={lang} copy={copy} />
 
           {/* 4. Live Countdown Timer */}
@@ -64,7 +90,7 @@ export function App() {
 
           {/* 8. RSVP – Join Our Celebration */}
           <Rsvp copy={copy} initialName={guestName ?? ''} />
-        </main>
+        </motion.main>
 
         {/* 9. Thank You & Footer */}
         <Footer copy={copy} />

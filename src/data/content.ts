@@ -20,15 +20,15 @@ export const weddingConfig = {
   venue: {
     hotelName: '',
     hallName: '',
-    address: 'Addis Ababa, Ethiopia',
+    address: 'Debre Birhan, Ethiopia',
     landmark: '',
     parking: '',
     mapEmbedUrl:
-      'https://www.google.com/maps?q=Addis+Ababa,+Ethiopia&output=embed',
+      'https://www.google.com/maps?q=Debre+Birhan,+Ethiopia&output=embed',
     mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Addis+Ababa+Ethiopia',
+      'https://www.google.com/maps/search/?api=1&query=Debre+Birhan+Ethiopia',
     directionsUrl:
-      'https://www.google.com/maps/dir/?api=1&destination=Addis+Ababa+Ethiopia',
+      'https://www.google.com/maps/dir/?api=1&destination=Debre+Birhan+Ethiopia',
   },
 
   schedule: {
@@ -184,7 +184,7 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       dateEthiopian: 'ጥር 16፣ 2019 ዓ.ም.',
       invitationMessage:
         'With grateful hearts and the blessings of our families, we joyfully invite you to celebrate our special day and share in the beginning of our forever.',
-      defaultLocation: 'Addis Ababa, Ethiopia',
+      defaultLocation: 'Debre Birhan, Ethiopia',
       scrollHint: 'Scroll to open',
     },
     saveTheDate: {
@@ -223,8 +223,8 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       ceremonyPrefix: 'Ceremony:',
       receptionPrefix: 'Reception:',
       venueLabel: 'Hotel & Venue',
-      venueTbdPrimary: 'Addis Ababa, Ethiopia',
-      venueCity: 'Addis Ababa, Ethiopia',
+      venueTbdPrimary: 'Debre Birhan, Ethiopia',
+      venueCity: 'Debre Birhan, Ethiopia',
     },
     gallery: {
       eyebrow: 'Gallery',
@@ -291,13 +291,13 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       guestPrefix: 'በአክብሮት ተጋብዘዋል',
       greeting: 'ውድ ቤተሰቦቻችንና ወዳጆቻችን፣',
       heading: 'የሰርግ ግብዣ',
-      bride: 'ሂወት',
+      bride: 'ህይወት',
       groom: 'ኤልያስ',
       dateGregorian: 'እሁድ፣ ጥር 16፣ 2019 ዓ.ም.',
       dateEthiopian: 'እሁድ፣ ጃንዋሪ 24፣ 2027',
       invitationMessage:
         'በቤተሰቦቻችን በረከትና ድጋፍ፣ የደስታችን ተካፋይ እንድትሆኑና የፍቅራችንን የሕይወት ጉዞ አብረን እንድናከብር በደስታ እንጋብዛችኋለን።',
-      defaultLocation: 'አዲስ አበባ፣ ኢትዮጵያ',
+      defaultLocation: 'ደብረ ብርሃን፣ ኢትዮጵያ',
       scrollHint: 'ወደ ታች ይውረዱ',
     },
     saveTheDate: {
@@ -336,8 +336,8 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       ceremonyPrefix: 'ስርዓት፡',
       receptionPrefix: 'ግብዣ፡',
       venueLabel: 'ሆቴልና አዳራሽ',
-      venueTbdPrimary: 'አዲስ አበባ፣ ኢትዮጵያ',
-      venueCity: 'አዲስ አበባ፣ ኢትዮጵያ',
+      venueTbdPrimary: 'ደብረ ብርሃን፣ ኢትዮጵያ',
+      venueCity: 'ደብረ ብርሃን፣ ኢትዮጵያ',
     },
     gallery: {
       eyebrow: 'ትዝታዎች',
@@ -369,7 +369,7 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       noOption: 'ይቅርታ፣ መገኘት አልችልም',
       guestsCount: 'የእንግዶች ብዛት',
       message: 'መልካም ምኞት ወይም መልዕክት (አማራጭ)',
-      messagePlaceholder: 'ለሂወትና ኤልያስ መልካም ምኞትዎን ያጋሩ...',
+      messagePlaceholder: 'ለህይወትና ኤልያስ መልካም ምኞትዎን ያጋሩ...',
       submit: 'መገኘቴን አረጋግጥ',
       submitting: 'በመላክ ላይ...',
       errorName: 'እባክዎ ሙሉ ስምዎን ያስገቡ።',
@@ -389,7 +389,7 @@ export const CONTENT: Record<Language, WeddingCopy> = {
       title: 'በቅርቡ እንገናኝ!',
       message:
         'በሕይወታችን በዚህ ልዩ ቀን የደስታችን ተካፋይ ስለሆናችሁ ከልብ እናመሰግናለን።',
-      closing: 'በፍቅር፣ ሂወት እና ኤልያስ ❤️',
+      closing: 'በፍቅር፣ ህይወት እና ኤልያስ ❤️',
       contactsTitle: 'ያግኙን',
       brideLabel: 'ሙሽራ',
       groomLabel: 'ሙሽራው',
