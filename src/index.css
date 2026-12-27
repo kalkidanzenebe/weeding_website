@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #722F3E;
+  --color-primary-dark: #5B2431;
+  --color-secondary: #D4AF70;
+  --color-secondary-text: #9A7539;
+  --color-background: #F7F0E5;
+  --color-text: #3D2928;
+  --color-card: #FFFFFF;
+  --color-beige: #EADCC8;
+  --color-rose-gold: #B98262;
+  --color-white: #FFFFFF;
+}
+
+@theme {
+  --color-primary: #722F3E;
+  --color-primary-dark: #5B2431;
+  --color-gold: #D4AF70;
+  --color-gold-deep: #9A7539;
+  --color-ivory: #F7F0E5;
+  --color-espresso: #3D2928;
+  --color-beige: #EADCC8;
+  --color-rose-gold: #B98262;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, serif;
+  --font-script: "Great Vibes", "Noto Serif Ethiopic", Georgia, cursive;
+  --font-sans: "Lato", "Noto Sans Ethiopic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-primary);
+  }
+
+  html[lang="am"] body {
+    line-height: 1.75;
+  }
+
+  html[lang="am"] h1,
+  html[lang="am"] h2,
+  html[lang="am"] h3 {
+    line-height: 1.35;
+  }
+}
+
+.font-script-en {
+  font-family: "Great Vibes", "Noto Serif Ethiopic", Georgia, serif;
+}
+
+html[lang="am"] .font-script-en {
+  font-family: "Noto Serif Ethiopic", Georgia, serif;
+}
+
+/* Soft subtle paper grain effect for luxury print feel */
+.ivory-texture {
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(114, 47, 62, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.royal-shadow {
+  box-shadow: 0 14px 36px -18px rgba(61, 41, 40, 0.14),
+    0 2px 8px -2px rgba(114, 47, 62, 0.05);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
